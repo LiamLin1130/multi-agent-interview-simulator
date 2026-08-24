@@ -1,0 +1,51 @@
+# API Provider 配置
+providers:
+  deepseek:
+    base_url: "https://api.deepseek.com/v1"
+    api_key: "${DEEPSEEK_API_KEY}"
+    models:
+      default: "deepseek-chat"
+      reasoning: "deepseek-reasoner"
+  # 按需取消注释；未被角色使用的 Provider 无需配置 Key。
+  # openai:
+  #   base_url: "https://api.openai.com/v1"
+  #   api_key: "${OPENAI_API_KEY}"
+  #   models:
+  #     default: "gpt-4o"
+
+# 角色 → 模型映射（成本优化核心）
+role_model_mapping:
+  interviewer_round1:
+    provider: "deepseek"
+    model: "deepseek-reasoner"
+  interviewer_round2:
+    provider: "deepseek"
+    model: "deepseek-reasoner"
+  interviewer_hr:
+    provider: "deepseek"
+    model: "deepseek-chat"
+  candidate:
+    provider: "deepseek"
+    model: "deepseek-chat"
+  orchestrator:
+    provider: "deepseek"
+    model: "deepseek-chat"
+
+# 面试参数
+interview:
+  max_turns_per_round: 12
+  num_groups: 2
+  rounds:
+    - type: "round1"
+      name: "一面技术面"
+    - type: "round2"
+      name: "二面技术面"
+    - type: "hr"
+      name: "三面HR面"
+
+# 输出配置
+output:
+  dir: "./output"
+  save_full_transcript: true
+  save_evaluation: true
+  format: "markdown"
